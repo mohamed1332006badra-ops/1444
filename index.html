@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سينما الأسرة العربية - الوجهة الأولى للعائلة</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            /* --- إخفاء مؤشر الفأرة الافتراضي --- */
+            cursor: none;
+        }
+
+        :root {
+            --background: #F5F5F5;
+            --primary: #C62828;
+            --secondary: #1976D2;
+            --accent: #FFC107;
+            --text: #333333;
+            --light: #FFFFFF;
+            --card-bg: #FFFFFF;
+        }
+        
+        /* --- مؤشر الفأرة المخصص --- */
+        #cursor {
+            position: fixed;
+            width: 25px;
+            height: 25px;
+            border: 2px solid var(--primary);
+            border-radius: 50%;
+            left: 0;
+            top: 0;
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            transition: width 0.3s, height 0.3s, background-color 0.3s;
+            z-index: 9999;
+        }
+
+        #cursor.grow {
+            width: 50px;
+            height: 50px;
+            background-color: rgba(198, 40, 40, 0.2);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-image: url('https://image2url.com/images/1760642700674-b09da4c9-e736-4b3f-a97b-d499f7ca83d1.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center center;
+            background-attachment: fixed;
+            background-color: #EAF0F6;
+            color: var(--text);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .glass-header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(198, 40, 40, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--primary);
+            box-shadow: 0 0 20px rgba(198, 40, 40, 0.2);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo-icon {
+            font-size: 2.2rem;
+            margin-left: 10px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            right: 0;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .cta-glow {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            color: white;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 20px rgba(198, 40, 40, 0.3);
+            position: relative;
+            overflow: hidden; /* لإخفاء اللمعان خارج الزر */
+        }
+        
+        /* --- تأثير اللمعان للأزرار --- */
+        .cta-glow::before, .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transform: skewX(-30deg);
+            transition: left 0.7s ease;
+        }
+
+        .cta-glow:hover::before, .btn-primary:hover::before {
+            left: 150%;
+        }
+
+        .cta-glow:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 30px rgba(198, 40, 40, 0.4);
+        }
+
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 120px 5% 50px;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .hero-content {
+            flex: 1;
+            z-index: 2;
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 900px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        /* --- تعديل بسيط على انيميشن القسم الرئيسي --- */
+        .hero-content h1, .hero-subtitle, .hero-description, .hero-buttons {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s ease-out forwards;
+        }
+
+        .hero-subtitle { animation-delay: 0.2s; }
+        .hero-description { animation-delay: 0.4s; }
+        .hero-buttons { animation-delay: 0.6s; }
+        
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-content h1 {
+            font-size: 4.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 2.2rem;
+            margin-bottom: 2rem;
+            color: var(--primary);
+        }
+
+        .hero-description {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.8;
+            line-height: 1.8;
+            max-width: 800px;
+            margin: 0 auto 3rem auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            color: white;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 20px rgba(198, 40, 40, 0.3);
+            font-size: 1.1rem;
+            text-decoration: none;
+            display: inline-block;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--secondary);
+            padding: 15px 30px;
+            border-radius: 50px;
+            color: var(--secondary);
+            font-weight: bold;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+        }
+
+        .btn-primary:hover, .btn-secondary:hover {
+            transform: translateY(-2px);
+        }
+
+        .characters {
+            position: absolute;
+            right: 5%;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .character {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            animation: bounce 2s ease-in-out infinite;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .character:nth-child(2) {
+            background: linear-gradient(45deg, var(--accent), var(--secondary));
+            animation-delay: 0.5s;
+        }
+
+        .character:nth-child(3) {
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            animation-delay: 1s;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* --- تعديل الأقسام لتكون زجاجية بشفافية أعلى --- */
+        .about, .family-cinema, .partners, .join-us, footer, .contact-info, .contact-form {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 30px;
+            margin: 50px auto;
+            padding: 100px 5%;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 1;
+            max-width: 1400px;
+        }
+        
+        /* --- إضافة الصورة العلوية لكل قسم + Parallax --- */
+        .has-parallax-decoration::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            left: 50%;
+            /* --parallax-y سيتم التحكم به عبر JS */
+            transform: translateX(-50%) translateY(var(--parallax-y, 0px)); 
+            width: 250px;
+            height: 250px;
+            background-image: url('https://image2url.com/images/1760643212899-8864cf2d-6c2b-4af2-a338-7aeb8f094861.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            opacity: 0.7;
+            z-index: 0;
+            transition: transform 0.2s ease-out; /* لجعل الحركة سلسة */
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 3rem;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            max-width: 1200px;
+            margin: 0 auto;
+            align-items: center;
+        }
+
+        .about-text {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            opacity: 0.9;
+        }
+
+        .about-features, .cinema-values, .projects-grid, .positions-grid {
+            display: grid;
+            gap: 30px;
+        }
+        .about-features { grid-template-columns: 1fr 1fr; }
+        .cinema-values, .positions-grid { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+        .projects-grid { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+
+        .feature, .value-card, .project-card, .position-card {
+            background: rgba(245, 245, 245, 0.7);
+            padding: 30px;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(198, 40, 40, 0.1);
+            position: relative;
+        }
+
+        .feature:hover, .value-card:hover, .project-card:hover, .position-card:hover {
+            transform: translateY(-10px) scale(1.03);
+            background: white;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        /* --- تأثير الإضاءة المتفاعلة للبطاقات --- */
+        .feature::before, .value-card::before, .project-card::before, .position-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: 15px;
+            background: radial-gradient(circle at var(--mouse-x) var(--mouse-y), rgba(255, 255, 255, 0.5), transparent 150px);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .feature:hover::before, .value-card:hover::before, .project-card:hover::before, .position-card:hover::before {
+            opacity: 1;
+        }
+        
+        .feature-icon, .value-icon, .position-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .feature h4, .value-title, .position-title, .project-title {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .responsive-img {
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+            border-radius: 20px;
+            display: block;
+        }
+
+        .family-cinema { text-align: center; }
+        .cinema-content { max-width: 1000px; margin: 0 auto; }
+        .cinema-text { font-size: 1.2rem; line-height: 1.8; margin-bottom: 40px; opacity: 0.9; }
+
+        .projects { background: transparent; box-shadow: none; margin: 50px auto; max-width: 1400px; padding: 100px 5%; }
+        .project-card { background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(10px); overflow: hidden; }
+        .project-image { height: 200px; background: linear-gradient(45deg, var(--primary), var(--secondary)); position: relative; overflow: hidden; }
+        .project-content { padding: 25px; }
+
+        .partners { padding: 80px 0; overflow: hidden; }
+        .partners-container { display: flex; width: calc((150px + 40px) * 20); animation: scrollPartners 40s linear infinite; }
+        .partner-logo { flex-shrink: 0; width: 150px; height: 100px; margin: 0 20px; border-radius: 15px; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease; border: 1px solid rgba(198, 40, 40, 0.1); background: rgba(245, 245, 245, 0.7); }
+        .partner-logo:hover { transform: scale(1.1); background: white; }
+        @keyframes scrollPartners { 0% { transform: translateX(0); } 100% { transform: translateX(calc((-150px - 40px) * 10)); } }
+
+        .join-us { text-align: center; }
+        .join-content { max-width: 800px; margin: 0 auto; }
+        .join-text { font-size: 1.2rem; line-height: 1.8; opacity: 0.9; margin-bottom: 40px; }
+
+        .contact { background: transparent; box-shadow: none; margin: 50px auto; max-width: 1400px; padding: 100px 5%; }
+        .contact .contact-form, .contact .contact-info { margin: 0; padding: 40px; }
+        .contact-content { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; max-width: 1200px; margin: 0 auto; }
+        .contact-info, .contact-form { background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.2); padding: 40px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); }
+        .form-control { width: 100%; padding: 15px; background: rgba(245, 245, 245, 0.7); border: 1px solid rgba(198, 40, 40, 0.2); border-radius: 10px; transition: all 0.3s ease; }
+        .form-control:focus { outline: none; border-color: var(--secondary); box-shadow: 0 0 10px rgba(25, 118, 210, 0.3); background: rgba(255, 255, 255, 0.9); }
+        
+        footer { padding: 50px 5% 20px; border-top: 1px solid rgba(198, 40, 40, 0.1); box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.1); margin: 50px auto 0 auto; }
+        .copyright { text-align: center; margin-top: 50px; padding-top: 20px; border-top: 1px solid rgba(198, 40, 40, 0.1); opacity: 0.6; }
+        
+        /* --- كلاسات الأنيميشن عند التمرير --- */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .animate-on-scroll.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 768px) {
+            .about-content, .contact-content, .about-features { grid-template-columns: 1fr; }
+            .hero-content h1 { font-size: 2.5rem; }
+            .hero-subtitle { font-size: 1.5rem; }
+            .characters { display: none; }
+            .about, .family-cinema, .join-us, .partners, footer { margin: 20px auto; padding: 50px 3%; }
+            .has-parallax-decoration::before { width: 150px; height: 150px; top: -30px; }
+            nav { flex-direction: column; gap: 15px; padding-top: 1rem; padding-bottom: 1rem; }
+            /* إخفاء المؤشر المخصص على الموبايل لأنه لا يوجد فأرة */
+            #cursor { display: none; }
+            * { cursor: auto; }
+        }
+
+    </style>
+</head>
+<body>
+    <div id="cursor"></div>
+
+    <header class="glass-header">
+        <nav>
+            <div class="logo-container">
+                <img src="https://image2url.com/images/1760549573276-b1bbb1ba-0d1a-41d3-93c8-38e2798dd6f1.jpeg" alt="شعار سينما الأسرة العربية" class="logo-img">
+                <div class="logo">
+                    <span class="logo-icon">🎬</span>
+                    سينما الأسرة العربية
+                </div>
+            </div>
+            <div class="nav-links">
+                <a href="#home">الرئيسية</a>
+                <a href="#about">من نحن</a>
+                <a href="#vision">رؤيتنا</a>
+                <a href="#projects">أفلامنا</a>
+                <a href="#partners">شركاؤنا</a>
+                <a href="#join">إنضم إلينا</a>
+                <a href="#contact">اتصل بنا</a>
+            </div>
+            <button class="cta-glow">شاهد أفلامنا</button>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero-section" id="home">
+            <div class="hero-content">
+                <h1>سينما الأسرة العربية</h1>
+                <div class="hero-subtitle">الوجهة الأولى للعائلة المصرية والعربية</div>
+                <p class="hero-description">
+                    نقدم محتوى سينمائي عائلي هادف يجمع بين الترفيه والقيم، لنكون الوجهة الأولى للعائلة العربية 
+                    في عالم الأفلام والرسوم المتحركة. نرسم البسمة وننشر القيم الإيجابية من خلال قصصنا المؤثرة.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#projects" class="btn-primary">اكتشف أفلامنا</a>
+                    <a href="#vision" class="btn-secondary">تعرف على رؤيتنا</a>
+                </div>
+            </div>
+            
+            <div class="characters">
+                <div class="character">👨‍👩‍👧‍👦</div>
+                <div class="character">🎭</div>
+                <div class="character">🌟</div>
+            </div>
+        </section>
+
+        <section class="about has-parallax-decoration" id="about">
+            <h2 class="section-title animate-on-scroll">من نحن</h2>
+            <div class="about-content">
+                <div class="animate-on-scroll">
+                    <p class="about-text">
+                        <strong>سينما الأسرة العربية</strong> هي مبادرة إعلامية رائدة تهدف إلى إنتاج محتوى سينمائي عائلي هادف. 
+                        نحن نؤمن بأن السينما العائلية هي ركيزة أساسية في بناء مجتمع واعٍ ومتماسك.
+                    </p>
+                    <div class="about-features">
+                        <div class="feature animate-on-scroll">
+                            <div class="feature-icon">🎯</div>
+                            <h4>رؤية واضحة</h4>
+                            <p>الريادة في سينما الأسرة العربية الهادفة</p>
+                        </div>
+                        <div class="feature animate-on-scroll">
+                            <div class="feature-icon">🌟</div>
+                            <h4>جودة عالية</h4>
+                            <p>إنتاج محتوى مبتكر واحترافي</p>
+                        </div>
+                        <div class="feature animate-on-scroll">
+                            <div class="feature-icon">🤝</div>
+                            <h4>شراكات</h4>
+                            <p>بناء علاقات إيجابية ومثمرة</p>
+                        </div>
+                        <div class="feature animate-on-scroll">
+                            <div class="feature-icon">🌍</div>
+                            <h4>عالمية</h4>
+                            <p>من العالم العربي إلى العالم أجمع</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="animate-on-scroll" style="border-radius: 20px; overflow: hidden;">
+                    <img src="https://image2url.com/images/1760560848922-55acb712-bdbc-4a69-aa71-d87569fc4ad2.jpeg" alt="فريق سينما الأسرة العربية" class="responsive-img">
+                </div>
+            </div>
+        </section>
+
+        <section class="family-cinema has-parallax-decoration" id="vision">
+            <h2 class="section-title animate-on-scroll">رؤيتنا</h2>
+            <div class="cinema-content">
+                <p class="cinema-text animate-on-scroll">
+                    نطمح إلى أن نكون الوجهة الأولى للعائلة العربية في مجال السينما العائلية الهادفة. 
+                    نسعى لخلق محتوى يجمع بين المتعة والفائدة، الترفيه والتعليم، الإبداع والأصالة. 
+                </p>
+                <div class="cinema-values">
+                    <div class="value-card animate-on-scroll">
+                        <div class="value-icon">🏡</div>
+                        <h3 class="value-title">قيم عائلية</h3>
+                        <p>نعزز القيم الأسرية والترابط العائلي في جميع إنتاجاتنا</p>
+                    </div>
+                    <div class="value-card animate-on-scroll">
+                        <div class="value-icon">🎭</div>
+                        <h3 class="value-title">ترفيه هادف</h3>
+                        <p>نقدم محتوى ترفيهياً يحمل رسائل إيجابية وقيم نبيلة</p>
+                    </div>
+                    <div class="value-card animate-on-scroll">
+                        <div class="value-icon">🌍</div>
+                        <h3 class="value-title">هوية عربية</h3>
+                        <p>نحتفي بتراثنا العربي ونقدمه بأسلوب عصري وجذاب</p>
+                    </div>
+                    <div class="value-card animate-on-scroll">
+                        <div class="value-icon">🚀</div>
+                        <h3 class="value-title">إبداع مستمر</h3>
+                        <p>نواكب أحدث التقنيات ونبتكر في طرق سرد القصص</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="projects" id="projects">
+            <h2 class="section-title animate-on-scroll">أفلامنا</h2>
+            <div class="projects-grid">
+                <div class="project-card animate-on-scroll">
+                    <div class="project-image" style="background: linear-gradient(45deg, #C62828, #FFC107);"></div>
+                    <div class="project-content">
+                        <h3 class="project-title">مغامرات العائلة</h3>
+                        <p class="project-description">سلسلة عائلية تروي مغامرات عائلة مصرية في رحلاتها المثيرة عبر المحافظات</p>
+                    </div>
+                </div>
+                <div class="project-card animate-on-scroll">
+                    <div class="project-image" style="background: linear-gradient(45deg, #1976D2, #C62828);"></div>
+                    <div class="project-content">
+                        <h3 class="project-title">أبطال الحي</h3>
+                        <p class="project-description">قصة مجموعة أطفال يتعلمون قيم التعاون والإبداع في مغامرات حيهم</p>
+                    </div>
+                </div>
+                <div class="project-card animate-on-scroll">
+                    <div class="project-image" style="background: linear-gradient(45deg, #FFC107, #1976D2);"></div>
+                    <div class="project-content">
+                        <h3 class="project-title">حكايات الجدة</h3>
+                        <p class="project-description">سلسلة تحكي تراثنا العربي عبر حكايات الجدة المليئة بالحكمة</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="partners has-parallax-decoration" id="partners">
+            <h2 class="section-title animate-on-scroll">شركاؤنا</h2>
+            <div class="partners-container">
+                </div>
+        </section>
+
+        <section class="join-us has-parallax-decoration" id="join">
+            <h2 class="section-title animate-on-scroll">إنضم إلينا</h2>
+            <div class="join-content">
+                <p class="join-text animate-on-scroll">
+                    نبحث دائمًا عن المواهب المبدعة والطموحة للانضمام إلى فريق سينما الأسرة العربية. 
+                    إذا كنت شغوفًا بصناعة السينما العائلية وتريد أن تكون جزءًا من رحلتنا، 
+                    نود أن نسمع منك.
+                </p>
+                <div class="positions-grid">
+                    <div class="position-card animate-on-scroll">
+                        <div class="position-icon">🎨</div>
+                        <h3 class="position-title">فنان رسوم متحركة</h3>
+                        <p>مبدع في رسم الشخصيات وتحريكها</p>
+                    </div>
+                    <div class="position-card animate-on-scroll">
+                        <div class="position-icon">✍️</div>
+                        <h3 class="position-title">كاتب سيناريو</h3>
+                        <p>صانع القصص والمغامرات المثيرة</p>
+                    </div>
+                    <div class="position-card animate-on-scroll">
+                        <div class="position-icon">🎵</div>
+                        <h3 class="position-title">مؤلف موسيقي</h3>
+                        <p>صانع الألحان والموسيقى التصويرية</p>
+                    </div>
+                </div>
+                <a href="#application-form" class="btn-primary animate-on-scroll" style="margin-top: 40px;">تقديم طلب الانضمام</a>
+            </div>
+        </section>
+
+        <section class="contact" id="application-form">
+            <h2 class="section-title animate-on-scroll">نموذج طلب الانضمام</h2>
+            <div class="contact-form animate-on-scroll" style="max-width: 800px; margin: 0 auto;">
+                <h3>املأ بياناتك وانضم لعائلتنا</h3>
+                <form>
+                    <div class="form-group">
+                        <label for="join-name">الاسم الكامل</label>
+                        <input type="text" id="join-name" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="join-email">البريد الإلكتروني</label>
+                        <input type="email" id="join-email" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="join-phone">رقم الهاتف</label>
+                        <input type="tel" id="join-phone" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="join-position">الوظيفة المتقدم لها</label>
+                        <select id="join-position" class="form-control" required>
+                            <option value="">اختر الوظيفة...</option>
+                            <option value="animator">فنان رسوم متحركة</option>
+                            <option value="writer">كاتب سيناريو</option>
+                            <option value="composer">مؤلف موسيقي</option>
+                            <option value="other">أخرى</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="join-portfolio">رابط معرض الأعمال (Portfolio)</label>
+                        <input type="url" id="join-portfolio" class="form-control" placeholder="https://example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="join-cv" class="form-label-file">تحميل السيرة الذاتية (PDF, DOCX)</label>
+                        <input type="file" id="join-cv" class="form-control-file" required accept=".pdf,.doc,.docx">
+                    </div>
+                    <button type="submit" class="btn-primary" style="width: 100%;">إرسال الطلب</button>
+                </form>
+            </div>
+        </section>
+
+        <section class="contact has-parallax-decoration" id="contact">
+            <h2 class="section-title animate-on-scroll">اتصل بنا</h2>
+            <div class="contact-content">
+                <div class="contact-info animate-on-scroll">
+                    <h3>تواصل معنا</h3>
+                    </div>
+                <div class="contact-form animate-on-scroll">
+                    <h3>أرسل رسالة</h3>
+                    </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="has-parallax-decoration">
+        <div class="footer-content">
+            </div>
+        <div class="copyright animate-on-scroll">
+            © 2024 سينما الأسرة العربية. جميع الحقوق محفوظة.
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+
+            // --- 1. الأنيميشن عند التمرير (Scroll Reveal) ---
+            const scrollElements = document.querySelectorAll(".animate-on-scroll");
+
+            const elementInView = (el, dividend = 1) => {
+                const elementTop = el.getBoundingClientRect().top;
+                return (
+                    elementTop <= (window.innerHeight || document.documentElement.clientHeight) / dividend
+                );
+            };
+
+            const displayScrollElement = (element) => {
+                element.classList.add("is-visible");
+            };
+
+            const hideScrollElement = (element) => {
+                element.classList.remove("is-visible");
+            };
+            
+            // لتأثير الظهور المتتابع
+            const handleScrollAnimation = () => {
+                scrollElements.forEach((el) => {
+                    if (elementInView(el, 1.25)) {
+                        displayScrollElement(el);
+                        // تطبيق التأخير على العناصر الفرعية
+                        if(el.classList.contains('feature') || el.classList.contains('value-card') || el.classList.contains('project-card') || el.classList.contains('position-card')) {
+                            const siblings = Array.from(el.parentNode.children);
+                            const index = siblings.indexOf(el);
+                            el.style.transitionDelay = `${index * 100}ms`;
+                        }
+                    } 
+                    // لإعادة الأنيميشن كل مرة
+                    // else {
+                    //     hideScrollElement(el);
+                    // }
+                })
+            }
+            
+            window.addEventListener("scroll", () => {
+                handleScrollAnimation();
+            });
+            // تشغيل الأنيميشن للعناصر الظاهرة عند تحميل الصفحة
+            handleScrollAnimation();
+
+
+            // --- 2. مؤشر الفأرة المخصص ---
+            const cursor = document.getElementById('cursor');
+            const links = document.querySelectorAll('a, button, .partner-logo, .feature, .value-card, .project-card, .position-card');
+            
+            document.addEventListener('mousemove', e => {
+                cursor.setAttribute('style', `top: ${e.pageY}px; left: ${e.pageX}px;`);
+            });
+
+            links.forEach(link => {
+                link.addEventListener('mouseenter', () => cursor.classList.add('grow'));
+                link.addEventListener('mouseleave', () => cursor.classList.remove('grow'));
+            });
+
+
+            // --- 3. تأثير إضاءة البطاقات المتفاعلة ---
+            const cards = document.querySelectorAll('.feature, .value-card, .project-card, .position-card');
+            cards.forEach(card => {
+                card.addEventListener('mousemove', e => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    card.style.setProperty('--mouse-x', `${x}px`);
+                    card.style.setProperty('--mouse-y', `${y}px`);
+                });
+            });
+
+
+            // --- 4. تأثير Parallax للزخارف ---
+            const parallaxSections = document.querySelectorAll('.has-parallax-decoration');
+            window.addEventListener('scroll', () => {
+                parallaxSections.forEach(section => {
+                    const speed = -0.15;
+                    const sectionTop = section.getBoundingClientRect().top;
+                    const parallaxY = sectionTop * speed;
+                    section.style.setProperty('--parallax-y', `${parallaxY}px`);
+                });
+            });
+
+            // --- الكود القديم ---
+            const partnersContainer = document.querySelector('.partners-container');
+            if (partnersContainer) {
+                const logoUrl = 'https://image2url.com/images/1760549573276-b1bbb1ba-0d1a-41d3-93c8-38e2798dd6f1.jpeg';
+                for (let i = 0; i < 20; i++) {
+                    const partnerLogo = document.createElement('div');
+                    partnerLogo.className = 'partner-logo';
+                    const logoImg = document.createElement('img');
+                    logoImg.src = logoUrl;
+                    logoImg.alt = `شعار الشريك ${i + 1}`;
+                    partnerLogo.appendChild(logoImg);
+                    partnersContainer.appendChild(partnerLogo);
+                }
+            }
+
+            const fileInput = document.getElementById('join-cv');
+            if (fileInput) {
+                const fileLabel = document.querySelector('label[for="join-cv"]');
+                const originalLabelText = fileLabel.textContent;
+                fileInput.addEventListener('change', function() {
+                    if (this.files.length > 0) {
+                        fileLabel.textContent = this.files[0].name;
+                    } else {
+                        fileLabel.textContent = originalLabelText;
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
